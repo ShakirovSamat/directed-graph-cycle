@@ -2,8 +2,8 @@ from enum import Enum
 from typing import List
 import sys
 
-# Определение цветов для вершин графа
-class Color(Enum):
+# Состояния для вершин графа
+class STATE(Enum):
     NOT_VISITED = 0
     IN_STACK = 1
     DONE = 2
@@ -13,20 +13,20 @@ def has_cycle(list: List[List[int]]) -> bool:
     _validate_adj(list)
 
     n = len(list)
-    color = [Color.NOT_VISITED] * n
+    color = [STATE.NOT_VISITED] * n
 
     def dfs(v: int) -> bool:
-        color[v] = Color.IN_STACK
+        color[v] = STATE.IN_STACK
         for to in list[v]:
-            if color[to] == Color.IN_STACK:
+            if color[to] == STATE.IN_STACK:
                 return True
-            if color[to] == Color.NOT_VISITED and dfs(to):
+            if color[to] == STATE.NOT_VISITED and dfs(to):
                 return True
-        color[v] = Color.DONE
+        color[v] = STATE.DONE
         return False
 
     for v in range(n):
-        if color[v] == Color.NOT_VISITED:
+        if color[v] == STATE.NOT_VISITED:
             if dfs(v):
                 return True
     return False
